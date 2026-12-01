@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional ID Card Generator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- HTML2Canvas for downloading ID card -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-id-card"></i>
+            </div>
+            <div>
+                <h2>ID Studio</h2>
+                <p>Professional ID Card Generator</p>
+            </div>
+        </div>
+
+        <span class="header-tag">
+            <i class="fa-solid fa-circle-check"></i> Free Generator
+        </span>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <span class="eyebrow">ID CARD DESIGNER</span>
+            <h1>Create Your Professional ID Card</h1>
+            <p>Enter your details, upload your photo and generate your personalized ID card.</p>
+        </section>
+
+        <div class="workspace">
+
+            <!-- LEFT SIDE: FORM -->
+
+            <section class="form-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Fill in the details below.</p>
+                    </div>
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+
+                <form id="idForm">
+
+                    <!-- PHOTO UPLOAD -->
+
+                    <div class="upload-section">
+                        <div class="upload-preview">
+                            <img id="formPhoto"
+                            src="https://placehold.co/120x120/e9eef5/64748b?text=Photo"
+                            alt="Profile preview">
+                        </div>
+
+                        <div class="upload-info">
+                            <h3>Profile Photograph</h3>
+                            <p>Upload a clear JPG, PNG or WEBP image.</p>
+
+                            <label for="photoInput" class="upload-btn">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                Upload Photo
+                            </label>
+
+                            <input type="file" id="photoInput"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden>
+                        </div>
+                    </div>
+
+                    <div class="section-label">PERSONAL DETAILS</div>
+
+                    <div class="input-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName"
+                        placeholder="Enter full name" required maxlength="50">
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="designation">Designation *</label>
+                            <input type="text" id="designation"
+                            placeholder="e.g. Software Engineer" required maxlength="35">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="employeeId">ID Number *</label>
+                            <input type="text" id="employeeId"
+                            placeholder="EMP-2026-001" required maxlength="25">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department"
+                            placeholder="e.g. IT Department" maxlength="35">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="bloodGroup">Blood Group</label>
+                            <select id="bloodGroup">
+                                <option value="">Select blood group</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="section-label">CONTACT DETAILS</div>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                        placeholder="example@email.com" maxlength="70">
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone"
+                            placeholder="+91 9876543210" maxlength="20">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="joiningDate">Joining Date</label>
+                            <input type="date" id="joiningDate">
+                        </div>
+
+                    </div>
+
+                    <div class="input-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="3"
+                        placeholder="Enter your address" maxlength="120"></textarea>
+                    </div>
+
+                    <div class="section-label">ORGANIZATION DETAILS</div>
+
+                    <div class="input-group">
+                        <label for="companyName">Organization / Company Name *</label>
+                        <input type="text" id="companyName"
+                        placeholder="Enter organization name" required maxlength="45">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="companyLogo">Organization Logo (Optional)</label>
+                        <input type="file" id="companyLogo"
+                        accept="image/png,image/jpeg,image/webp">
+                        <small class="help-text">Upload your company or institution logo.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="validUntil">Card Valid Until</label>
+                        <input type="date" id="validUntil">
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="generate-btn">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Generate ID Card
+                        </button>
+
+                        <button type="reset" class="reset-btn">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Reset
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+
+            <!-- RIGHT SIDE: PREVIEW -->
+
+            <section class="preview-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Live Preview</h2>
+                        <p>Your ID card updates automatically.</p>
+                    </div>
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+
+                <div class="preview-area">
+
+                    <div class="id-card" id="idCard">
+
+                        <div class="card-top">
+                            <div class="company-logo">
+                                <img id="previewLogo"
+                                src="https://placehold.co/80x80/ffffff/17365d?text=LOGO"
+                                alt="Organization logo">
+                            </div>
+
+                            <div class="company-info">
+                                <h3 id="previewCompany">YOUR ORGANIZATION</h3>
+                                <p>IDENTITY CARD</p>
+                            </div>
+                        </div>
+
+                        <div class="card-accent"></div>
+
+                        <div class="profile-area">
+                            <div class="profile-photo">
+                                <img id="previewPhoto"
+                                src="https://placehold.co/180x180/e9eef5/64748b?text=PHOTO"
+                                alt="Person photograph">
+                            </div>
+
+                            <h2 id="previewName">YOUR NAME</h2>
+                            <p class="designation" id="previewDesignation">
+                                Your Designation
+                            </p>
+                        </div>
+
+                        <div class="card-details">
+
+                            <div class="detail-row">
+                                <span>ID NUMBER</span>
+                                <strong id="previewId">EMP-000000</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>DEPARTMENT</span>
+                                <strong id="previewDepartment">Not specified</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>EMAIL</span>
+                                <strong id="previewEmail">Not specified</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>PHONE</span>
+                                <strong id="previewPhone">Not specified</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>BLOOD GROUP</span>
+                                <strong id="previewBlood">Not specified</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>JOINING DATE</span>
+                                <strong id="previewJoining">Not specified</strong>
+                            </div>
+
+                            <div class="detail-row address-row">
+                                <span>ADDRESS</span>
+                                <strong id="previewAddress">Not specified</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <span>VALID UNTIL</span>
+                                <strong id="previewValidity">Not specified</strong>
+                            </div>
+
+                            <div class="card-footer-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="download-area">
+                    <button id="downloadBtn" class="download-btn">
+                        <i class="fa-solid fa-download"></i>
+                        Download ID Card (PNG)
+                    </button>
+
+                    <button id="printBtn" class="print-btn">
+                        <i class="fa-solid fa-print"></i>
+                        Print Card
+                    </button>
+
+                    <p>
+                        <i class="fa-solid fa-circle-info"></i>
+                        Your generated card can be saved as a PNG image.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 ID Studio. Designed for professional identity management.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
